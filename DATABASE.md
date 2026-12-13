@@ -1,0 +1,8 @@
+# SQLite design (proposed logical schema)
+One database per client; profile registry separate. Use foreign keys, migrations, transactions and indexes. Suggested entities:
+- archives(id, path, priority, fingerprint); assets(id, normalized_path UNIQUE, original_path, type, effective_archive_id, fingerprint, first_seen, last_seen, availability); asset_sources(asset_id, archive_id, original_path, fingerprint, resolution_status).
+- dependencies(asset_id, target_path, kind, status); maps(id, name); areas(id, parent_id, map_id, name); placements(id, asset_id, map_id, tile_x, tile_y, x,y,z, rotation, scale, parent_placement_id, source_kind, source_key, area_id, precision); unique source identity to avoid duplicate placements.
+- categories(id, dimension, parent_id, name); assignments(asset_id, category_id, score, level, origin, rule_version); evidence(assignment_id, source_kind, source_ref, contribution, explanation); manual_overrides(asset_id, category_id, decision, verified); tags, asset_tags, favorites, notes, collections, collection_assets.
+- display_links(asset_id, dbc_type, display_id, source_ref); server_imports(id, fingerprint, schema_info); server_entities and server_placements with import provenance; custom_territories; scan_runs, scan_checkpoints, scan_errors; saved_searches, search_history.
+
+Use FTS5 for searchable fields and a spatial index (RTree if available, otherwise indexed bounding boxes). Exact radius checks after candidate selection. Keep user tables separate from replaceable scan facts. Missing assets become unavailable rather than losing annotations. Commit scan batches atomically; publish coherent index generations. Index repair rebuilds derived indexes, never user records. Verify SQLite capabilities in packaged runtime.

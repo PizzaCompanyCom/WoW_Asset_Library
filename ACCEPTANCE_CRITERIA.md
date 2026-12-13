@@ -1,0 +1,14 @@
+# Release acceptance checklist
+- [ ] Install and run offline on Windows 10/11 x64 without separate Python; English dark integrated UI, geometry persistence.
+- [ ] Add/switch/remove independent 3.3.5a profiles without modifying game files; stock and Epoch Reborn tested.
+- [ ] All approved scan modes, priority resolution, duplicate detection, progress, pause/resume/cancel and index repair work; report unknown MPQ names.
+- [ ] Discover M2/WMO catalog with all dimensions, filters, favorites, notes, basic collections, tags and manual edits preserved across rescans.
+- [ ] Search exact/fuzzy/synonym English/Russian, autocomplete, exclusions, related assets, saved searches/history and explanations work offline.
+- [ ] Spatial/DBC analysis produces traceable locations, nested doodads, counts, radius/tile/custom territory queries and validated GM commands; unknown areas clearly marked.
+- [ ] Independent confidence scores/levels, evidence, contradictions, candidates, manual verification and reclassification work without server data.
+- [ ] Integrated viewer supports approved controls, animations, textures, dimensions and screenshots on tested M2/WMO; failures clearly diagnosed.
+- [ ] Optional SQL/CSV import links supported TrinityCore entities, preserves isolation and works without live DB; no arbitrary SQL execution.
+- [ ] Export paths/assets/dependencies and TXT/CSV/JSON/HTML, collections/areas, dependency report, Noggit launch/project/import list validated; safe separate output.
+- [ ] Automatic optimization and standard diagnostics tested; no telemetry or external classification.
+- [ ] Installer shortcuts, uninstall and upgrade preserve user data; manual update documentation; tests and changelog complete.
+- [ ] No unresolved release-blocking defects; owner approves public release. Any unsupported approved functionality requires explicit owner decision, not silent omission.
